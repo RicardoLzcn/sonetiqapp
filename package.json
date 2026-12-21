@@ -1,0 +1,95 @@
+{
+  "name": "sonetiq",
+  "version": "1.0.3",
+  "description": "Reproductor de secuencias multitrack para bandas de iglesia",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack:win": "electron-builder --win --x64 --dir",
+    "patch:exe": "node tools-patch-exe.mjs dist/win-unpacked/SONETIQ.exe build/icon.ico 1.0.3",
+    "installer": "makensis -DVERSION=1.0.3 installer/sonetiq.nsi",
+    "dist:mac": "electron-builder --mac dmg --arm64"
+  },
+  "author": "SONETIQ",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "resedit": "1.7.2"
+  },
+  "productName": "SONETIQ",
+  "build": {
+    "appId": "com.sonetiq.app",
+    "productName": "SONETIQ",
+    "copyright": "SONETIQ",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "electronLanguages": [
+      "es",
+      "es-419",
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "icon": "build/icon.icns",
+      "category": "public.app-category.music",
+      "hardenedRuntime": true,
+      "darkModeSupport": true,
+      "minimumSystemVersion": "12.0",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "SONETIQ usa el micrófono para grabar los avisos de sección y para mostrar los nombres de tus interfaces de audio.",
+        "CFBundleDevelopmentRegion": "es"
+      },
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "notarize": false
+    },
+    "dmg": {
+      "title": "SONETIQ ${version}",
+      "artifactName": "SONETIQ-${version}-${arch}.dmg",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 140,
+          "y": 190
+        },
+        {
+          "x": 400,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  }
+}
